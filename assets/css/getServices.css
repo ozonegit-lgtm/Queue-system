@@ -1,0 +1,843 @@
+/* =========================================================
+   getServices.css
+   โทนราชการ: น้ำเงินกรมท่า + ทอง | อ่านง่าย | เป็นระเบียบ
+   ใช้กับหน้าเลือกบริการรับคิว
+========================================================= */
+
+:root {
+    --gov-blue: #174a8b;
+    --gov-blue-dark: #12386a;
+    --gov-blue-soft: #eaf2ff;
+    --gov-gold: #b98a13;
+    --gov-gold-soft: #fffbeb;
+    --gov-green: #15803d;
+    --gov-green-soft: #ecfdf5;
+    --gov-red: #b91c1c;
+    --gov-red-soft: #fff5f5;
+
+    --page-bg: #f3f6fb;
+    --card-bg: #ffffff;
+    --text-main: #172033;
+    --text-muted: #64748b;
+    --line: #dbe4ef;
+    --line-soft: #eef2f7;
+    --shadow-card: 0 14px 34px rgba(15, 23, 42, 0.08);
+    --shadow-strong: 0 22px 55px rgba(18, 56, 106, 0.16);
+
+    --radius-lg: 26px;
+    --radius-md: 18px;
+    --radius-sm: 12px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+    font-family: "Sarabun", "Prompt", "Tahoma", sans-serif;
+    color: var(--text-main);
+    background: var(--page-bg);
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+/* =========================================================
+   01) Layout หลัก
+========================================================= */
+
+.container.admin-queue-create-page,
+.container {
+    width: 100%;
+    min-height: calc(100vh - 70px);
+    padding: 32px 18px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    background: var(--page-bg);
+}
+
+.service-panel {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px;
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+}
+
+/* =========================================================
+   02) Header: แยกหัวข้อชัดแบบงานราชการ
+========================================================= */
+
+.page-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+    padding: 24px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, var(--gov-blue-dark) 0%, var(--gov-blue) 62%, #1e5fa9 100%);
+    border: 1px solid rgba(191, 219, 254, 0.45);
+    border-bottom: 5px solid var(--gov-gold);
+    box-shadow: var(--shadow-strong);
+    overflow: hidden;
+    text-align: left;
+}
+
+.page-header::before {
+    content: "";
+    position: absolute;
+    top: -70px;
+    right: -65px;
+    width: 220px;
+    height: 220px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.page-header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+}
+
+.page-header > * {
+    position: relative;
+    z-index: 1;
+}
+
+.logo-mark {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: #ffffff;
+    color: var(--gov-blue-dark);
+    font-size: 30px;
+    font-weight: 900;
+    border-bottom: 5px solid var(--gov-gold);
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22);
+}
+
+.page-header h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 900;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+}
+
+.page-header p {
+    margin: 8px 0 0;
+    color: #dbeafe;
+    font-size: clamp(14px, 2vw, 16px);
+    line-height: 1.65;
+    font-weight: 700;
+}
+
+.staff-page-badge {
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 12px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 251, 235, 0.96);
+    color: #92400e;
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 900;
+}
+
+/* =========================================================
+   03) Section Header: รายการบริการ
+   ใช้ pseudo-element เพื่อเพิ่มหัวข้อโดยไม่ต้องแก้ PHP
+========================================================= */
+
+.service-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 22px;
+    padding: 24px;
+    border-radius: 22px;
+    background: #f8fbff;
+    border: 1px solid var(--line);
+}
+
+.service-wrapper::before {
+    content: "01  รายการบริการที่เปิดให้รับคิว";
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 18px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: var(--gov-blue);
+    color: #ffffff;
+    border-bottom: 3px solid var(--gov-gold);
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.2px;
+}
+
+.service-list {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+    grid-auto-rows: 1fr;
+}
+
+/* =========================================================
+   04) Service Cards: แยกประเภทด้วยสีชัดเจน
+========================================================= */
+
+.service-card {
+    height: 100%;
+    min-width: 0;
+    display: flex;
+}
+
+.queue-btn {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    min-height: 190px;
+    height: 100%;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-left: 7px solid var(--gov-blue);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: var(--text-main);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    overflow: hidden;
+}
+
+.queue-btn::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 48px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--gov-gold);
+}
+
+.queue-btn::after {
+    content: "";
+    position: absolute;
+    right: -34px;
+    bottom: -34px;
+    width: 100px;
+    height: 100px;
+    border-radius: 999px;
+    background: rgba(23, 74, 139, 0.07);
+}
+
+.service-card:nth-child(3n + 1) .queue-btn {
+    border-left-color: var(--gov-blue);
+}
+
+.service-card:nth-child(3n + 2) .queue-btn {
+    border-left-color: var(--gov-gold);
+}
+
+.service-card:nth-child(3n + 3) .queue-btn {
+    border-left-color: var(--gov-green);
+}
+
+.service-card:nth-child(3n + 2) .queue-btn::after {
+    background: rgba(185, 138, 19, 0.10);
+}
+
+.service-card:nth-child(3n + 3) .queue-btn::after {
+    background: rgba(21, 128, 61, 0.09);
+}
+
+.queue-btn:hover {
+    transform: translateY(-4px);
+    border-color: #bfd7f6;
+    box-shadow: 0 18px 38px rgba(23, 74, 139, 0.17);
+}
+
+.queue-btn:active {
+    transform: translateY(-1px);
+}
+
+.service-name {
+    position: relative;
+    z-index: 1;
+    min-height: 64px;
+    padding-right: 58px;
+    display: flex;
+    align-items: flex-start;
+    color: var(--gov-blue-dark);
+    font-size: clamp(18px, 2.2vw, 23px);
+    font-weight: 900;
+    line-height: 1.35;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+.service-prefix {
+    position: relative;
+    z-index: 1;
+    width: fit-content;
+    max-width: 100%;
+    padding: 7px 13px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    font-size: clamp(13px, 1.7vw, 15px);
+    font-weight: 800;
+    word-break: break-word;
+}
+
+.service-action,
+.queue-btn .service-action {
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+    width: 100%;
+    min-height: 46px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 900;
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.22);
+}
+
+/* =========================================================
+   05) Queue Result / Ticket Success
+========================================================= */
+
+.queue-result[hidden] {
+    display: none !important;
+}
+
+.ticket-success-card {
+    position: relative;
+    overflow: hidden;
+    margin: 22px 0;
+    padding: 30px 24px 26px;
+    border-radius: 26px;
+    background: linear-gradient(180deg, #ffffff, #eff6ff);
+    border: 1px solid rgba(37, 99, 235, 0.18);
+    text-align: center;
+    box-shadow: 0 22px 55px rgba(37, 99, 235, 0.16);
+    animation: ticketPop 0.22s ease-out;
+}
+
+.ticket-success-card::before {
+    content: "";
+    position: absolute;
+    top: -70px;
+    left: -70px;
+    width: 160px;
+    height: 160px;
+    border-radius: 999px;
+    background: rgba(21, 128, 61, 0.10);
+}
+
+.ticket-success-card::after {
+    content: "";
+    position: absolute;
+    right: -55px;
+    bottom: -55px;
+    width: 130px;
+    height: 130px;
+    border-radius: 999px;
+    background: rgba(23, 74, 139, 0.10);
+}
+
+@keyframes ticketPop {
+    from { opacity: 0; transform: translateY(10px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ticket-success-icon {
+    position: relative;
+    z-index: 1;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 14px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--gov-green), #166534);
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 900;
+    box-shadow: 0 14px 34px rgba(21, 128, 61, 0.28);
+}
+
+.ticket-success-label {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--gov-green-soft);
+    color: var(--gov-green);
+    border: 1px solid rgba(21, 128, 61, 0.16);
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.ticket-number {
+    position: relative;
+    z-index: 1;
+    margin: 18px 0 12px;
+    color: var(--gov-blue-dark);
+    font-size: clamp(72px, 16vw, 132px);
+    line-height: 0.9;
+    font-weight: 1000;
+    letter-spacing: -0.08em;
+    text-shadow: 0 10px 28px rgba(15, 23, 42, 0.10);
+}
+
+.ticket-service {
+    position: relative;
+    z-index: 1;
+    width: min(420px, 100%);
+    margin: 0 auto;
+    padding: 15px 18px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.90);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.ticket-service span {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.ticket-service strong {
+    display: block;
+    color: #1d4ed8;
+    font-size: 22px;
+    line-height: 1.25;
+    font-weight: 900;
+}
+
+.ticket-note {
+    position: relative;
+    z-index: 1;
+    width: fit-content;
+    max-width: 100%;
+    margin: 16px auto 0;
+    padding: 11px 14px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gov-gold-soft);
+    color: #92400e;
+    border: 1px solid rgba(185, 138, 19, 0.24);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.note-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: var(--gov-gold);
+    box-shadow: 0 0 0 5px rgba(185, 138, 19, 0.14);
+}
+
+/* =========================================================
+   06) Empty / Error State
+========================================================= */
+
+.empty-state {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 28px 20px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px dashed #b8c7db;
+    border-radius: 18px;
+    color: var(--text-muted);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.empty-state.error {
+    color: var(--gov-red);
+    background: var(--gov-red-soft);
+    border-color: #fecaca;
+}
+
+/* =========================================================
+   07) Modal: ยืนยันรับบัตรคิว
+========================================================= */
+
+.queue-modal[hidden] {
+    display: none !important;
+}
+
+.queue-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+}
+
+.queue-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(8px);
+}
+
+.queue-modal-card {
+    position: relative;
+    width: min(430px, 100%);
+    padding: 28px 24px 22px;
+    border-radius: 24px;
+    background: #ffffff;
+    border-top: 6px solid var(--gov-blue);
+    border-bottom: 4px solid var(--gov-gold);
+    text-align: center;
+    box-shadow: 0 30px 80px rgba(15, 23, 42, 0.28);
+    animation: modalPop 0.18s ease-out;
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: translateY(12px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.queue-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.queue-modal-close:hover {
+    background: #e2e8f0;
+}
+
+.queue-modal-icon {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 14px;
+    border-radius: 20px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--gov-blue), var(--gov-blue-dark));
+    color: #ffffff;
+    border-bottom: 4px solid var(--gov-gold);
+    font-size: 26px;
+    font-weight: 900;
+    box-shadow: 0 14px 30px rgba(23, 74, 139, 0.28);
+}
+
+.queue-modal-card h2 {
+    margin: 0 0 10px;
+    color: var(--gov-blue-dark);
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.queue-modal-card p {
+    margin: 0;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.queue-modal-card p strong {
+    color: #1d4ed8;
+}
+
+.queue-modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.modal-cancel-btn,
+.modal-confirm-btn {
+    min-height: 46px;
+    border: 0;
+    border-radius: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.modal-cancel-btn {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #dbe4ef;
+}
+
+.modal-cancel-btn:hover {
+    background: #e2e8f0;
+}
+
+.modal-confirm-btn {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.25);
+}
+
+.modal-confirm-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(37, 99, 235, 0.35);
+}
+
+/* =========================================================
+   08) Responsive
+========================================================= */
+
+@media (min-width: 1025px) {
+    .container.admin-queue-create-page,
+    .container {
+        padding: 40px 24px;
+    }
+
+    .service-panel {
+        max-width: 1120px;
+        padding: 28px;
+    }
+
+    .service-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (min-width: 1440px) {
+    .container.admin-queue-create-page,
+    .container {
+        padding: 48px 24px;
+    }
+
+    .service-panel {
+        max-width: 1120px;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 1024px) {
+    .container.admin-queue-create-page,
+    .container {
+        padding: 24px 16px;
+    }
+
+    .service-panel {
+        max-width: 820px;
+        padding: 26px;
+        border-radius: 24px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+    }
+
+    .service-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .queue-btn {
+        min-height: 185px;
+    }
+
+    .service-name {
+        min-height: 58px;
+    }
+}
+
+@media (max-width: 700px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+    }
+
+    .staff-page-badge {
+        border-radius: 14px;
+    }
+
+    .service-wrapper {
+        padding: 18px;
+    }
+
+    .queue-modal-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .container.admin-queue-create-page,
+    .container {
+        padding: 14px;
+        align-items: flex-start;
+    }
+
+    .service-panel {
+        margin-top: 18px;
+        max-width: 100%;
+        padding: 18px;
+        border-radius: 20px;
+    }
+
+    .logo-mark {
+        width: 52px;
+        height: 52px;
+        flex-basis: 52px;
+        border-radius: 15px;
+        font-size: 24px;
+    }
+
+    .service-wrapper::before {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        border-radius: 14px;
+    }
+
+    .service-list {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        grid-auto-rows: auto;
+    }
+
+    .queue-btn {
+        min-height: 175px;
+        padding: 20px 18px;
+        border-radius: 16px;
+    }
+
+    .queue-btn::before {
+        width: 38px;
+        top: 16px;
+        right: 16px;
+    }
+
+    .service-name {
+        min-height: auto;
+        padding-right: 48px;
+    }
+
+    .ticket-success-card {
+        padding: 24px 16px 22px;
+        border-radius: 22px;
+    }
+
+    .ticket-number {
+        font-size: 76px;
+    }
+
+    .ticket-service strong {
+        font-size: 18px;
+    }
+
+    .ticket-note {
+        width: 100%;
+        justify-content: center;
+        border-radius: 16px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 360px) {
+    .service-panel {
+        padding: 16px 14px;
+    }
+
+    .logo-mark {
+        width: 46px;
+        height: 46px;
+        flex-basis: 46px;
+        font-size: 22px;
+    }
+
+    .queue-btn {
+        padding: 18px 16px;
+    }
+
+    .service-name {
+        padding-right: 42px;
+    }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+    .container.admin-queue-create-page,
+    .container {
+        align-items: flex-start;
+    }
+
+    .service-panel {
+        margin-top: 12px;
+        margin-bottom: 12px;
+    }
+}

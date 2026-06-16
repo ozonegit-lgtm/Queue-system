@@ -1,0 +1,9 @@
+Options -Indexes
+
+<FilesMatch "\.(sql|bak|backup|old|log|ini|env)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^(config|database|server|composer\.(json|lock)|package(-lock)?\.json)$">
+    Require all denied
+</FilesMatch>

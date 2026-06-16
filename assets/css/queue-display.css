@@ -1,0 +1,665 @@
+/* =========================================================
+   Queue Display Screen - Government Official Theme
+   File: assets/css/queue-display.css
+   Theme: น้ำเงินกรมท่า + ทอง / งานราชการ / อ่านง่ายบนจอแสดงผล
+========================================================= */
+
+/* =========================================================
+   01) Design Tokens
+========================================================= */
+
+:root {
+    --gov-blue: #174a8b;
+    --gov-blue-dark: #12386a;
+    --gov-blue-soft: #eaf2ff;
+    --gov-gold: #b98a13;
+    --gov-gold-soft: #fff7df;
+    --gov-green: #15803d;
+    --gov-green-soft: #ecfdf5;
+    --gov-red: #dc2626;
+    --gov-red-soft: #fef2f2;
+    --gov-purple: #6d28d9;
+    --gov-purple-soft: #f5f3ff;
+
+    --page-bg: #f3f6fb;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --line: #dbe4ef;
+
+    --shadow-sm: 0 10px 24px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 18px 46px rgba(15, 23, 42, 0.10);
+    --shadow-blue: 0 24px 64px rgba(18, 56, 106, 0.22);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    background: var(--page-bg);
+    color: var(--text);
+    font-family: "Sarabun", "Prompt", "Tahoma", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* =========================================================
+   02) Page Layout
+========================================================= */
+
+.queue-display-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 28px;
+    background: var(--page-bg);
+}
+
+/* =========================================================
+   03) Header
+========================================================= */
+
+.display-header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 22px;
+    margin-bottom: 24px;
+    padding: 28px;
+    border-radius: 28px;
+    background:
+        linear-gradient(135deg, var(--gov-blue-dark) 0%, var(--gov-blue) 58%, #1d4f91 100%);
+    border: 1px solid rgba(191, 219, 254, 0.45);
+    border-bottom: 6px solid var(--gov-gold);
+    box-shadow: var(--shadow-blue);
+    overflow: hidden;
+}
+
+.display-header::before {
+    content: "";
+    position: absolute;
+    right: -92px;
+    top: -112px;
+    width: 310px;
+    height: 310px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.display-header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 30px 30px;
+    pointer-events: none;
+}
+
+.display-brand,
+.sound-enable-btn {
+    position: relative;
+    z-index: 1;
+}
+
+.display-brand {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+}
+
+.display-logo {
+    width: 78px;
+    height: 78px;
+    flex: 0 0 78px;
+    display: grid;
+    place-items: center;
+    border-radius: 24px;
+    background: #ffffff;
+    color: var(--gov-blue-dark);
+    border-bottom: 6px solid var(--gov-gold);
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.18);
+    font-size: 38px;
+    font-weight: 1000;
+    line-height: 1;
+}
+
+.display-label {
+    width: fit-content;
+    margin: 0 0 10px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(185, 138, 19, 0.96);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 13px;
+    font-weight: 1000;
+    letter-spacing: 0.5px;
+}
+
+.display-header h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(32px, 4.2vw, 56px);
+    line-height: 1.12;
+    font-weight: 1000;
+    letter-spacing: -0.04em;
+}
+
+.display-desc {
+    max-width: 920px;
+    margin: 12px 0 0;
+    color: #dbeafe;
+    font-size: clamp(15px, 1.5vw, 19px);
+    line-height: 1.72;
+    font-weight: 700;
+}
+
+.display-desc strong {
+    display: inline-flex;
+    margin-top: 10px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-weight: 1000;
+}
+
+.sound-enable-btn {
+    align-self: flex-start;
+    min-width: 190px;
+    min-height: 52px;
+    padding: 0 18px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--gov-blue-dark);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
+    font-size: 15px;
+    font-weight: 1000;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.sound-enable-btn:hover {
+    transform: translateY(-2px);
+    background: var(--gov-gold-soft);
+    color: #92400e;
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.22);
+}
+
+/* =========================================================
+   04) Section Layout
+========================================================= */
+
+.display-section {
+    position: relative;
+    margin-bottom: 24px;
+    padding: 24px;
+    border-radius: 26px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+}
+
+.display-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: var(--gov-blue);
+}
+
+.current-call-section::before {
+    background: var(--gov-green);
+}
+
+.waiting-section::before {
+    background: var(--gov-gold);
+}
+
+.section-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.section-kicker {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 30px;
+    padding: 0 12px;
+    margin-bottom: 10px;
+    border-radius: 999px;
+    background: var(--gov-blue-soft);
+    color: var(--gov-blue-dark);
+    border: 1px solid #bfdbfe;
+    font-size: 12px;
+    font-weight: 1000;
+    letter-spacing: 0.5px;
+}
+
+.current-call-section .section-kicker {
+    background: var(--gov-green-soft);
+    color: var(--gov-green);
+    border-color: #bbf7d0;
+}
+
+.waiting-section .section-kicker {
+    background: var(--gov-gold-soft);
+    color: #92400e;
+    border-color: #fde68a;
+}
+
+.section-title-row h2 {
+    margin: 0;
+    color: var(--gov-blue-dark);
+    font-size: clamp(26px, 3.2vw, 42px);
+    line-height: 1.18;
+    font-weight: 1000;
+    letter-spacing: -0.04em;
+}
+
+/* =========================================================
+   05) Live Badge
+========================================================= */
+
+.live-badge {
+    min-height: 42px;
+    padding: 0 15px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gov-green-soft);
+    color: var(--gov-green);
+    border: 1px solid #bbf7d0;
+    font-size: 14px;
+    font-weight: 1000;
+    white-space: nowrap;
+}
+
+.live-badge span {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: #22c55e;
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.16);
+    animation: livePulse 1.35s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+    0%, 100% {
+        transform: scale(0.9);
+        opacity: 0.75;
+    }
+
+    50% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+/* =========================================================
+   06) Current Queue Cards
+   รองรับหลายชื่อ class ที่ JS อาจ render ออกมา
+========================================================= */
+
+.current-queue-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 18px;
+}
+
+.current-queue-card,
+.current-card,
+.now-card,
+.queue-current-card,
+.calling-card {
+    position: relative;
+    min-height: 250px;
+    padding: 26px;
+    border-radius: 26px;
+    background:
+        radial-gradient(circle at top right, rgba(21, 128, 61, 0.12), transparent 34%),
+        linear-gradient(180deg, #ffffff 0%, #f4fff8 100%);
+    border: 1px solid #bbf7d0;
+    border-left: 8px solid var(--gov-green);
+    box-shadow: 0 18px 46px rgba(21, 128, 61, 0.12);
+    overflow: hidden;
+}
+
+.current-queue-card::before,
+.current-card::before,
+.now-card::before,
+.queue-current-card::before,
+.calling-card::before {
+    content: "กำลังเรียก";
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    min-height: 34px;
+    padding: 0 13px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    background: var(--gov-green);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 1000;
+}
+
+.queue-number,
+.current-queue-number,
+.now-queue-number,
+.calling-number {
+    display: block;
+    color: var(--gov-green);
+    font-size: clamp(66px, 9vw, 128px);
+    line-height: 0.92;
+    font-weight: 1000;
+    letter-spacing: -0.08em;
+    text-shadow: 0 10px 30px rgba(21, 128, 61, 0.15);
+}
+
+.queue-service,
+.current-service,
+.current-queue-service,
+.service-name {
+    display: block;
+    margin-top: 14px;
+    color: var(--gov-blue-dark);
+    font-size: clamp(20px, 2.3vw, 32px);
+    line-height: 1.25;
+    font-weight: 1000;
+}
+
+.queue-counter,
+.current-counter,
+.current-queue-counter,
+.counter-name {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    margin-top: 14px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid #dbe4ef;
+    font-size: clamp(15px, 1.6vw, 20px);
+    font-weight: 900;
+}
+
+/* =========================================================
+   07) Waiting Queue List
+========================================================= */
+
+.waiting-queue-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 14px;
+}
+
+.waiting-queue-item,
+.waiting-item,
+.queue-waiting-item {
+    min-height: 112px;
+    padding: 18px;
+    border-radius: 20px;
+    background: #ffffff;
+    border: 1px solid #dbe4ef;
+    border-top: 5px solid var(--gov-gold);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.waiting-queue-item:hover,
+.waiting-item:hover,
+.queue-waiting-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.09);
+}
+
+.waiting-number,
+.waiting-queue-number {
+    display: block;
+    color: #92400e;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1;
+    font-weight: 1000;
+    letter-spacing: -0.05em;
+}
+
+.waiting-service,
+.waiting-queue-service {
+    display: block;
+    margin-top: 10px;
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 800;
+}
+
+/* =========================================================
+   08) Empty State
+========================================================= */
+
+.display-empty {
+    grid-column: 1 / -1;
+    min-height: 150px;
+    padding: 28px;
+    border-radius: 22px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    color: #64748b;
+    font-size: clamp(16px, 1.8vw, 22px);
+    font-weight: 900;
+}
+
+/* =========================================================
+   09) Footer
+========================================================= */
+
+.display-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 24px;
+    border-radius: 22px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--gov-blue);
+    box-shadow: var(--shadow-sm);
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.display-footer span:first-child {
+    color: var(--gov-blue-dark);
+}
+
+.display-footer span:last-child {
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: var(--gov-blue-soft);
+    color: var(--gov-blue-dark);
+    border: 1px solid #bfdbfe;
+}
+
+/* =========================================================
+   10) Utility Status Colors
+========================================================= */
+
+.status-waiting,
+.badge-waiting {
+    background: var(--gov-gold-soft);
+    color: #92400e;
+    border-color: #fde68a;
+}
+
+.status-calling,
+.badge-calling {
+    background: var(--gov-green-soft);
+    color: var(--gov-green);
+    border-color: #bbf7d0;
+}
+
+.status-serving,
+.badge-serving {
+    background: var(--gov-purple-soft);
+    color: var(--gov-purple);
+    border-color: #ddd6fe;
+}
+
+.status-cancelled,
+.badge-cancelled {
+    background: var(--gov-red-soft);
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+/* =========================================================
+   11) Responsive
+========================================================= */
+
+@media (max-width: 1180px) {
+    .queue-display-page {
+        padding: 20px;
+    }
+
+    .display-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sound-enable-btn {
+        width: fit-content;
+    }
+}
+
+@media (max-width: 820px) {
+    .display-brand {
+        align-items: flex-start;
+    }
+
+    .display-logo {
+        width: 64px;
+        height: 64px;
+        flex-basis: 64px;
+        border-radius: 20px;
+        font-size: 32px;
+    }
+
+    .current-queue-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .waiting-queue-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .display-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 560px) {
+    .queue-display-page {
+        padding: 12px;
+    }
+
+    .display-header,
+    .display-section,
+    .display-footer {
+        border-radius: 20px;
+    }
+
+    .display-header {
+        padding: 20px 18px;
+    }
+
+    .display-brand {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .display-logo {
+        width: 58px;
+        height: 58px;
+        flex-basis: 58px;
+        font-size: 28px;
+    }
+
+    .sound-enable-btn {
+        width: 100%;
+    }
+
+    .display-section {
+        padding: 18px;
+    }
+
+    .section-title-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .waiting-queue-list {
+        grid-template-columns: 1fr;
+    }
+
+    .current-queue-card,
+    .current-card,
+    .now-card,
+    .queue-current-card,
+    .calling-card {
+        min-height: 220px;
+        padding: 22px;
+    }
+}
+.sound-enable-btn.is-sound-on {
+    background: #ecfdf5;
+    color: #15803d;
+    border-color: #bbf7d0;
+}
+
+.sound-enable-btn.is-sound-on:hover {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.sound-enable-btn.is-sound-off {
+    background: #ffffff;
+    color: #12386a;
+}
+
+.sound-enable-btn.is-sound-off:hover {
+    background: #fffbeb;
+    color: #92400e;
+}
